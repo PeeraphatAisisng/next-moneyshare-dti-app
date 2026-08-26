@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Prompt } from "next/font/google";
+import { Sarabun } from "next/font/google";
 import "./globals.css";
 
-const prompt = Prompt({
-  subsets: ["thai"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+const sarabun = Sarabun({
+  subsets: ["thai", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="th"
-      className={`${prompt.className} h-full`}
+      className={`${sarabun.className} h-full`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

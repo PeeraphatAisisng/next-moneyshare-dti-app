@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #070b14;
+  --foreground: #e8eef7;
 }
 
 @theme inline {
@@ -13,4 +13,535 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes ms-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ms-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes ms-orb {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(48px, -36px) scale(1.12);
+    opacity: 0.9;
+  }
+}
+
+@keyframes ms-orb-alt {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-40px, 28px) scale(1.08);
+  }
+}
+
+@keyframes ms-drift {
+  0% {
+    transform: translateY(0);
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+}
+
+@keyframes ms-shine {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes ms-line {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 4rem;
+    opacity: 1;
+  }
+}
+
+@keyframes ms-pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.28), 0 24px 80px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.7), 0 24px 90px rgba(37, 99, 235, 0.28);
+  }
+}
+
+@keyframes ms-btn-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 18px rgba(37, 99, 235, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(59, 130, 246, 0.65);
+  }
+}
+
+@keyframes ms-sweep {
+  from {
+    transform: translateX(-130%);
+  }
+  to {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes ms-aurora {
+  0% {
+    transform: translate(-8%, -4%) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(10%, 6%) rotate(12deg) scale(1.12);
+  }
+  100% {
+    transform: translate(-8%, -4%) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes ms-ring {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes ms-ring-rev {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+@keyframes ms-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes ms-horizon {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes ms-beam {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: rotate(-22deg) translateX(-6%);
+  }
+  50% {
+    opacity: 0.32;
+    transform: rotate(-16deg) translateX(6%);
+  }
+}
+
+@keyframes ms-grid-scroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 72px;
+  }
+}
+
+@keyframes ms-fog {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateX(-3%);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(3%);
+  }
+}
+
+@keyframes ms-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) rotate(-8deg);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.06) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes ms-float-tilt {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2.5deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(2.5deg);
+  }
+}
+
+@keyframes ms-halo {
+  0%,
+  100% {
+    transform: scale(0.88);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.62;
+  }
+}
+
+@keyframes ms-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ms-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ms-word {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes ms-arrow {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes ms-shoot {
+  0% {
+    transform: translate3d(0, 0, 0) scaleX(0.2);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(42vw, 30vh, 0) scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes ms-btn-idle {
+  0% {
+    transform: translateX(-130%);
+  }
+  18% {
+    transform: translateX(130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+.ms-enter {
+  animation: ms-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ms-enter-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.ms-enter-delay-2 {
+  animation-delay: 0.22s;
+}
+
+.ms-enter-delay-3 {
+  animation-delay: 0.34s;
+}
+
+.ms-enter-delay-4 {
+  animation-delay: 0.46s;
+}
+
+.ms-float {
+  animation: ms-float 4.8s ease-in-out infinite;
+}
+
+.ms-orb {
+  animation: ms-orb 14s ease-in-out infinite;
+}
+
+.ms-orb-alt {
+  animation: ms-orb-alt 18s ease-in-out infinite;
+}
+
+.ms-card-glow {
+  animation: ms-pulse-glow 5.5s ease-in-out infinite;
+}
+
+.ms-title-shine {
+  background-image: linear-gradient(90deg, #ffffff 0%, #93c5fd 45%, #ffffff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ms-shine 5s linear infinite;
+}
+
+.ms-line {
+  animation: ms-line 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+.ms-btn-glow {
+  animation: ms-btn-glow 2.8s ease-in-out infinite;
+}
+
+.ms-btn-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.ms-btn-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  animation: ms-btn-idle 3.6s ease 1.4s infinite;
+}
+
+.ms-btn-sweep:hover::after {
+  animation: ms-sweep 0.7s ease;
+}
+
+.ms-aurora {
+  animation: ms-aurora 16s ease-in-out infinite;
+}
+
+.ms-ring {
+  animation: ms-ring 28s linear infinite;
+}
+
+.ms-ring-rev {
+  animation: ms-ring-rev 40s linear infinite;
+}
+
+.ms-horizon {
+  animation: ms-horizon 6s ease-in-out infinite;
+}
+
+.ms-beam {
+  animation: ms-beam 11s ease-in-out infinite;
+}
+
+.ms-pop {
+  animation: ms-pop-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ms-float-tilt {
+  animation: ms-float-tilt 5.2s ease-in-out infinite;
+}
+
+.ms-halo {
+  animation: ms-halo 3.6s ease-in-out infinite;
+}
+
+.ms-orbit {
+  animation: ms-orbit 14s linear infinite;
+}
+
+.ms-orbit-slow {
+  animation: ms-orbit 22s linear infinite reverse;
+}
+
+.ms-slide-in {
+  animation: ms-slide-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ms-word {
+  display: inline-block;
+  animation: ms-word 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ms-word-1 {
+  animation-delay: 0.18s;
+}
+
+.ms-word-2 {
+  animation-delay: 0.3s;
+}
+
+.ms-word-3 {
+  animation-delay: 0.42s;
+}
+
+.ms-arrow {
+  display: inline-block;
+  margin-left: 0.5rem;
+  animation: ms-arrow 1.4s ease-in-out infinite;
+}
+
+.ms-shoot {
+  position: absolute;
+  height: 1px;
+  width: 90px;
+  background: linear-gradient(90deg, transparent, #bfdbfe, white);
+  border-radius: 9999px;
+  transform-origin: left center;
+  animation: ms-shoot 3.8s ease-in infinite;
+}
+
+.ms-layer-far,
+.ms-layer-mid,
+.ms-layer-near {
+  will-change: transform;
+}
+
+.ms-layer-far {
+  transform: translate3d(calc(var(--dx, 0) * -10px), calc(var(--dy, 0) * -8px), 0);
+}
+
+.ms-layer-mid {
+  transform: translate3d(calc(var(--dx, 0) * -26px), calc(var(--dy, 0) * -18px), 0);
+}
+
+.ms-layer-near {
+  transform: translate3d(calc(var(--dx, 0) * -48px), calc(var(--dy, 0) * -32px), 0);
+}
+
+.ms-floor {
+  perspective: 700px;
+  mask-image: linear-gradient(to top, black 12%, transparent 92%);
+}
+
+.ms-floor-grid {
+  height: 180%;
+  transform: rotateX(66deg) scale(1.35);
+  transform-origin: center bottom;
+  background-image:
+    linear-gradient(rgba(125, 211, 252, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.16) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: ms-grid-scroll 10s linear infinite;
+}
+
+.ms-fog {
+  animation: ms-fog 12s ease-in-out infinite;
+}
+
+.ms-drift-soft {
+  animation: ms-float 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-enter,
+  .ms-float,
+  .ms-orb,
+  .ms-orb-alt,
+  .ms-card-glow,
+  .ms-title-shine,
+  .ms-line,
+  .ms-btn-glow,
+  .ms-btn-sweep::after,
+  .ms-aurora,
+  .ms-ring,
+  .ms-ring-rev,
+  .ms-horizon,
+  .ms-beam,
+  .ms-pop,
+  .ms-float-tilt,
+  .ms-halo,
+  .ms-orbit,
+  .ms-orbit-slow,
+  .ms-slide-in,
+  .ms-word,
+  .ms-arrow,
+  .ms-shoot,
+  .ms-floor-grid,
+  .ms-fog,
+  .ms-drift-soft {
+    animation: none !important;
+  }
+
+  .ms-title-shine {
+    color: #fff;
+    background: none;
+  }
 }
